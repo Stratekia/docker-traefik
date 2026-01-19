@@ -27,6 +27,7 @@ services:
       # Automatic ssl/tls with Let's encrypt
 #      - --certificatesresolvers.myresolver.acme.tlschallenge=true
       - --certificatesresolvers.myresolver.acme.httpchallenge=true
+      - --certificatesresolvers.myresolver.acme.httpchallenge.entrypoint=web
       # Contact email for Let's encrypt
       - --certificatesresolvers.myresolver.acme.email=ilastras@stratekia.es
       # Certificate storage location
