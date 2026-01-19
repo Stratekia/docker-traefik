@@ -25,9 +25,10 @@ services:
       # Deactivate automatic exposure of docker containers, exposure must be specified on each container with "traefik.enable=true"
       - --providers.docker.exposedbydefault=false
       # Automatic ssl/tls with Let's encrypt
-      - --certificatesresolvers.myresolver.acme.tlschallenge=true
+#      - --certificatesresolvers.myresolver.acme.tlschallenge=true
+      - --certificatesresolvers.myresolver.acme.httpchallenge=true
       # Contact email for Let's encrypt
-      - --certificatesresolvers.myresolver.acme.email=admin@loxika.com
+      - --certificatesresolvers.myresolver.acme.email=ilastras@stratekia.es
       # Certificate storage location
       - --certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json
       # Logs
