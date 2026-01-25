@@ -35,6 +35,9 @@ services:
       # Logs
       - --log.level=INFO
       - --accesslog=true
+      # File configurations
+      - --providers.file.directory=/etc/traefik/config
+      - --providers.file.watch=true
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - traefik-certificates:/letsencrypt
