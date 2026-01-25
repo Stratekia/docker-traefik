@@ -35,14 +35,10 @@ services:
       # Logs
       - --log.level=INFO
       - --accesslog=true
-    labels:
-      # Middleware -> Redirect www to no-www
-      - traefik.http.middlewares.redirect-www-to-non-www.redirectregex.regex=^https://www\.(.+)
-      - traefik.http.middlewares.redirect-www-to-non-www.redirectregex.replacement=https://$${1}
-      - traefik.http.middlewares.redirect-www-to-non-www.redirectregex.permanent=true
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - traefik-certificates:/letsencrypt
+      - ./traefik/config:/etc/traefik/config
     restart: always
     networks:
       - traefik
